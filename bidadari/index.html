@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#28152f">
+<title>Untuk Bidadariku ♡</title>
+<style>
+:root{--pink:#ffb6d5;--rose:#f77eae;--lav:#d7c0ff;--cream:#fff5fb;--night:#211329}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at top,#563052 0%,#2c1b38 48%,#171020 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;opacity:.65;animation:shine 3s ease-in-out infinite}
+@keyframes shine{50%{opacity:1;transform:scale(1.7)}}
+main{position:relative;z-index:1}
+.container{width:min(880px,calc(100% - 34px));margin:auto}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:55px 0}
+.pill{display:inline-block;padding:9px 16px;border:1px solid #ffffff40;border-radius:50px;background:#ffffff12;color:#ffe0ef;font:700 11px system-ui;letter-spacing:.17em;text-transform:uppercase}
+.moon{font-size:clamp(45px,9vw,76px);margin:24px 0 6px;filter:drop-shadow(0 0 25px #ffd4ec88)}
+h1{font-size:clamp(49px,11vw,98px);line-height:.94;letter-spacing:-.06em;margin:10px 0 20px;text-shadow:0 10px 35px #ff9ec744}
+h1 em{display:block;color:var(--pink);font-weight:400}
+.subtitle{max-width:570px;margin:0 auto 28px;color:#f0ddeb;font:15px/1.9 system-ui}
+.btn{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(120deg,#ffc0dd,#d7c0ff);color:#311a35;font:800 13px system-ui;box-shadow:0 10px 30px #ff9fc744;cursor:pointer;transition:.2s}
+.btn:active{transform:scale(.97)}
+.hint{display:block;margin-top:38px;color:#e8cce5;font:11px system-ui;letter-spacing:.14em}
+.section{padding:55px 0}
+.paper{padding:clamp(24px,5vw,46px);border:1px solid #ffffff35;border-radius:26px;background:linear-gradient(145deg,#ffffff18,#ffffff08);backdrop-filter:blur(12px);box-shadow:0 25px 80px #09051166}
+.eyebrow{font:800 10px system-ui;letter-spacing:.2em;text-transform:uppercase;color:var(--pink)}
+h2{font-size:clamp(32px,7vw,52px);font-weight:400;line-height:1.08;margin:12px 0 22px}
+.letter{font:15px/2 system-ui;color:#f8eaf4}
+.letter p{margin:0 0 15px}
+.sign{font-size:23px;font-style:italic;color:var(--pink);margin-top:25px}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.memory{min-height:120px;display:grid;place-items:center;text-align:center;padding:15px;border:1px solid #ffffff24;border-radius:18px;background:#ffffff0d;color:#f8eaf4;font:13px/1.6 system-ui}
+.memory b{display:block;font:25px Georgia;color:var(--pink);margin-bottom:7px}
+.center{text-align:center}
+.gift{font-size:58px;margin:4px}
+.hidden{display:none;max-width:580px;margin:22px auto 0;padding:22px;border-radius:20px;background:#ffffff12;border:1px solid #ffffff30;color:#fff0f8;font:14px/1.9 system-ui}
+.hidden.open{display:block;animation:fade .55s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+footer{position:relative;z-index:1;text-align:center;padding:40px 15px 50px;color:#d9c4df;font:12px/1.8 system-ui}
+.heart{position:fixed;bottom:-40px;z-index:3;pointer-events:none;color:#ffb6d5;animation:rise 5s linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(max-width:560px){.memory-grid{grid-template-columns:1fr}.memory{min-height:85px}.section{padding:38px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main>
+<section class="hero">
+ <div class="container">
+  <div class="pill">✧ hadiah kecil yang dibuat khusus untukmu ✧</div>
+  <div class="moon">☾</div>
+  <h1>Hai, <em>Bidadariku</em></h1>
+  <p class="subtitle">Di antara banyak hal indah di dunia, ada satu hal sederhana yang ingin kusampaikan: semoga hari-harimu selalu punya alasan untuk terasa hangat dan berarti.</p>
+  <button class="btn" onclick="document.getElementById('surat').scrollIntoView({behavior:'smooth'})">Buka surat untukmu ♡</button>
+  <span class="hint">GULIR PERLAHAN · ADA PESAN KECIL MENUNGGU</span>
+ </div>
+</section>
+<section class="section" id="surat">
+ <div class="container">
+  <article class="paper">
+   <div class="eyebrow">✉ sepucuk surat</div>
+   <h2>Untuk seseorang yang istimewa</h2>
+   <div class="letter">
+    <p>Hai, Bidadari.</p>
+    <p>Aku membuat halaman kecil ini sebagai hadiah sederhana. Tidak harus mewah untuk menjadi berarti; kadang perhatian kecil pun bisa menyampaikan banyak hal.</p>
+    <p>Terima kasih sudah menjadi bagian dari cerita hari-hariku. Semoga kamu selalu diberi kesehatan, ketenangan, dan kekuatan untuk melewati hari-hari yang sibuk.</p>
+    <p>Kalau ada hari yang terasa berat, ingatlah untuk beristirahat dan memberi ruang bagi dirimu sendiri. Kamu pantas mendapatkan kebaikan, rasa aman, dan kebahagiaan yang tulus.</p>
+    <p>Semoga setiap langkah kecil yang kamu ambil membawamu semakin dekat pada hal-hal baik yang kamu impikan.</p>
+   </div>
+   <div class="sign">Dengan perhatian dan doa baik ♡</div>
+  </article>
+ </div>
+</section>
+<section class="section">
+ <div class="container">
+  <div class="paper">
+   <div class="eyebrow">✦ tiga pengingat kecil</div>
+   <h2>Jangan lupa, ya...</h2>
+   <div class="memory-grid">
+    <div class="memory"><div><b>♡</b>Kamu berharga, apa adanya.</div></div>
+    <div class="memory"><div><b>✧</b>Istirahat juga bagian dari berjuang.</div></div>
+    <div class="memory"><div><b>☾</b>Semoga esok membawa kabar baik.</div></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="section">
+ <div class="container">
+  <div class="paper center">
+   <div class="gift">🎁</div>
+   <div class="eyebrow">kejutan kecil</div>
+   <h2>Satu pesan lagi untukmu</h2>
+   <p class="subtitle">Ada pesan singkat yang bisa kamu buka di sini.</p>
+   <button class="btn" id="reveal">Buka kejutan ✨</button>
+   <div class="hidden" id="extra" aria-live="polite">Semoga kamu selalu menemukan alasan untuk tersenyum, orang-orang yang menghargaimu, dan keberanian untuk terus melangkah. Terima kasih sudah menjadi dirimu sendiri. ♡</div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>Dibuat dengan tulus sebagai hadiah digital kecil.<br>Semoga harimu dipenuhi hal-hal baik. ♡</footer>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<75;i++){
+ const s=document.createElement('i');s.className='star';
+ s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*3+'s';s.style.animationDuration=(2+Math.random()*3)+'s';
+ sky.appendChild(s);
+}
+document.getElementById('reveal').addEventListener('click',()=>{
+ const box=document.getElementById('extra');box.classList.toggle('open');
+ const h=document.createElement('span');h.className='heart';h.textContent=['♡','♥','✧'][Math.floor(Math.random()*3)];
+ h.style.left=(15+Math.random()*70)+'%';h.style.fontSize=(20+Math.random()*22)+'px';
+ document.body.appendChild(h);setTimeout(()=>h.remove(),5100);
+});
+</script>
+</body>
+</html>
