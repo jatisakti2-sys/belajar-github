@@ -1,44 +1,50 @@
 # Skripsi Taufik Hidayat
 
-**Judul penelitian:**
+Repository ini merupakan dokumentasi kerja untuk mendukung penyusunan skripsi Taufik Hidayat.
 
-Pengaruh Self-Management, Motivasi Berprestasi, dan Disiplin Diri terhadap Prestasi Akademik Mahasiswa Program Sarjana Fakultas Ekonomi dan Bisnis Universitas Dr. Soetomo.
+## Judul penelitian
 
-## Tentang Proyek
+**Pengaruh Self-Management, Motivasi Berprestasi, dan Disiplin Diri terhadap Prestasi Akademik Mahasiswa Program Sarjana Fakultas Ekonomi dan Bisnis Universitas Dr. Soetomo.**
 
-Repository ini digunakan sebagai ruang dokumentasi dan pengembangan pendukung penyusunan skripsi Taufik Hidayat. Isi penelitian akan disusun secara bertahap berdasarkan data, sumber ilmiah, pedoman akademik, dan hasil penelitian yang dapat diverifikasi.
+> Judul di atas merupakan judul kerja berdasarkan rancangan yang sedang disusun. Gunakan sebagai judul final setelah disetujui dosen pembimbing dan disesuaikan dengan ketentuan program studi.
 
-## Identitas Penelitian
+## Identitas dan rancangan penelitian
 
 - **Peneliti:** Taufik Hidayat
-- **Objek penelitian:** Mahasiswa Program Sarjana Fakultas Ekonomi dan Bisnis Universitas Dr. Soetomo
+- **Objek:** Mahasiswa Program Sarjana Fakultas Ekonomi dan Bisnis Universitas Dr. Soetomo
+- **Program studi dalam lingkup awal:** S1 Ekonomi Pembangunan, S1 Manajemen, dan S1 Akuntansi
+- **Pendekatan:** Kuantitatif
 - **X1:** Self-Management
 - **X2:** Motivasi Berprestasi
 - **X3:** Disiplin Diri
 - **Y:** Prestasi Akademik
-- **Indikator hasil akademik:** Indeks Prestasi Kumulatif (IPK), sesuai definisi operasional dan data resmi yang digunakan dalam penelitian.
+- **Ukuran Y yang direncanakan:** Indeks Prestasi Kumulatif (IPK), dengan periode dan definisi pengukuran yang harus ditetapkan secara konsisten.
 
-## Ruang Lingkup Dokumentasi
+## Struktur repository
 
-1. BAB I – Pendahuluan
-2. BAB II – Tinjauan Pustaka
-3. BAB III – Metode Penelitian
-4. BAB IV – Hasil Penelitian dan Pembahasan
-5. BAB V – Penutup
-6. Instrumen kuesioner dan dokumentasi pengumpulan data
-7. Pengolahan data, hasil analisis, dan daftar pustaka
+| File | Keterangan |
+|---|---|
+| `index.html` | Halaman utama dokumentasi penelitian |
+| `style.css` | Tampilan responsif untuk desktop dan perangkat seluler |
+| `README.md` | Identitas proyek, ruang lingkup, dan prinsip kerja |
 
-## Prinsip Penyusunan
+## Peta penyusunan skripsi
 
-- Menggunakan data yang benar-benar tersedia dan dapat ditelusuri.
-- Tidak membuat atau mengubah data responden maupun hasil penelitian.
-- Memastikan teori, indikator, metode, sitasi, dan daftar pustaka memiliki sumber yang jelas.
-- Menjaga konsistensi antara judul, rumusan masalah, tujuan, hipotesis, instrumen, dan analisis.
-- Menyesuaikan format akhir dengan pedoman skripsi Universitas Dr. Soetomo dan arahan dosen pembimbing.
+1. **BAB I – Pendahuluan:** latar belakang, identifikasi dan batasan masalah, rumusan masalah, tujuan, serta manfaat.
+2. **BAB II – Tinjauan Pustaka:** teori, penelitian terdahulu, hubungan antarvariabel, kerangka pemikiran, dan hipotesis.
+3. **BAB III – Metode Penelitian:** desain, populasi dan sampel, definisi operasional, instrumen, prosedur, serta analisis data.
+4. **BAB IV – Hasil dan Pembahasan:** hasil pengolahan data yang benar-benar dikumpulkan dan pembahasan berdasarkan temuan.
+5. **BAB V – Penutup:** kesimpulan, keterbatasan, dan saran.
 
-## Status
+## Prinsip akurasi akademik
 
-Repository ini merupakan dokumentasi kerja. Isi setiap bab dan hasil penelitian akan diperbarui setelah bahan, data, dan ketentuan akademik terkait diperiksa.
+- Gunakan referensi yang dapat ditelusuri dan periksa kesesuaian isi sumber dengan kutipan.
+- Jangan membuat data responden, jawaban kuesioner, angka IPK, atau hasil statistik.
+- Jangan menetapkan indikator, sampel, teknik sampling, maupun teknik analisis tanpa dasar teori dan metodologi yang jelas.
+- Jaga konsistensi judul, rumusan masalah, tujuan, hipotesis, variabel, indikator, instrumen, dan analisis.
+- Data akademik pribadi harus diperoleh melalui prosedur izin yang berlaku dan digunakan secara bertanggung jawab.
+- Sesuaikan naskah akhir dengan pedoman skripsi Universitas Dr. Soetomo dan arahan dosen pembimbing.
 
----
-*Dokumentasi proyek skripsi Taufik Hidayat.*
+## Status dokumentasi
+
+Website ini adalah media dokumentasi dan belum menggantikan proposal atau naskah skripsi resmi. Bagian yang belum memiliki sumber, data, atau keputusan metodologis ditandai sebagai hal yang perlu dilengkapi dan diverifikasi.
