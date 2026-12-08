@@ -3,300 +3,265 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11152d">
-  <meta name="description" content="Website belajar GitHub, HTML, CSS, dan JavaScript dari nol.">
-  <title>Belajar GitHub — Dari Nol Jadi Karya</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%237c5cff'/%3E%3Cpath d='M25 28h50v12H38v10h31v12H38v10h37v12H25z' fill='white'/%3E%3C/svg%3E">
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f6f7fb;
-      --surface: #ffffff;
-      --surface-2: #eef0fa;
-      --text: #171a31;
-      --muted: #646a83;
-      --line: rgba(30, 35, 70, .11);
-      --primary: #7257f5;
-      --primary-dark: #5940d4;
-      --mint: #23c6a3;
-      --yellow: #ffd66b;
-      --shadow: 0 22px 60px rgba(35, 35, 85, .10);
-      --radius: 24px;
-    }
-    body.dark {
-      color-scheme: dark;
-      --bg: #101326;
-      --surface: #191e36;
-      --surface-2: #222844;
-      --text: #f4f5ff;
-      --muted: #aeb4cf;
-      --line: rgba(230, 233, 255, .12);
-      --primary: #9a88ff;
-      --primary-dark: #7c68f0;
-      --mint: #4bd9b9;
-      --yellow: #ffd66b;
-      --shadow: 0 22px 60px rgba(0, 0, 0, .28);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body {
-      margin: 0;
-      background:
-        radial-gradient(circle at 85% 4%, rgba(124, 92, 255, .10), transparent 26rem),
-        radial-gradient(circle at 4% 32%, rgba(35, 198, 163, .08), transparent 22rem),
-        var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.65;
-      transition: background .25s ease, color .25s ease;
-    }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-    .topbar {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(18px);
-      background: color-mix(in srgb, var(--bg) 84%, transparent);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 850; letter-spacing: -.04em; }
-    .brand-mark {
-      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px;
-      color: white; background: linear-gradient(135deg, var(--primary), #a58cff);
-      box-shadow: 0 8px 20px rgba(114, 87, 245, .28); font-size: 18px;
-    }
-    .brand span:last-child { font-size: 17px; }
-    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 14px; font-weight: 650; }
-    .nav-links a:hover { color: var(--primary); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .icon-btn, .menu-btn {
-      width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 14px;
-      background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer;
-    }
-    .menu-btn { display: none; }
-    .hero { padding: 76px 0 58px; }
-    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 46px; align-items: center; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border-radius: 999px;
-      background: color-mix(in srgb, var(--mint) 13%, var(--surface)); color: var(--text);
-      border: 1px solid color-mix(in srgb, var(--mint) 28%, var(--line));
-      font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
-    }
-    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px color-mix(in srgb, var(--mint) 16%, transparent); }
-    h1 { margin: 22px 0 18px; max-width: 680px; font-size: clamp(42px, 6.2vw, 76px); line-height: .99; letter-spacing: -.065em; }
-    .gradient-text { background: linear-gradient(100deg, var(--primary), #a46af5 55%, #17b99b); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero-copy { max-width: 580px; color: var(--muted); font-size: 17px; margin: 0 0 27px; }
-    .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 48px;
-      padding: 0 19px; border-radius: 15px; border: 1px solid transparent; font-weight: 800; font-size: 14px;
-      cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { color: white; background: linear-gradient(135deg, var(--primary), #957bff); box-shadow: 0 12px 26px rgba(114, 87, 245, .25); }
-    .btn-secondary { background: var(--surface); border-color: var(--line); color: var(--text); }
-    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 24px; color: var(--muted); font-size: 13px; }
-    .avatar-stack { display: flex; }
-    .avatar-stack span { width: 27px; height: 27px; border-radius: 50%; border: 2px solid var(--bg); margin-left: -7px; display: grid; place-items: center; font-size: 11px; background: var(--surface-2); }
-    .avatar-stack span:first-child { margin-left: 0; }
-    .visual-card {
-      position: relative; padding: 22px; border-radius: 30px; overflow: hidden;
-      background: linear-gradient(145deg, #1c2142, #292653 60%, #3d2d78); color: #fff;
-      box-shadow: 0 28px 70px rgba(37, 28, 91, .28); min-height: 390px;
-    }
-    .visual-card:before, .visual-card:after { content: ""; position: absolute; border-radius: 50%; filter: blur(1px); }
-    .visual-card:before { width: 240px; height: 240px; right: -70px; top: -85px; background: rgba(150, 125, 255, .23); }
-    .visual-card:after { width: 180px; height: 180px; left: -80px; bottom: -100px; background: rgba(35, 198, 163, .19); }
-    .window { position: relative; z-index: 1; border: 1px solid rgba(255,255,255,.17); background: rgba(10,12,31,.48); border-radius: 19px; overflow: hidden; }
-    .window-top { height: 44px; display: flex; align-items: center; gap: 7px; padding: 0 15px; border-bottom: 1px solid rgba(255,255,255,.12); color: #c5c8e5; font-size: 11px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff7e88; }
-    .dot:nth-child(2) { background: #ffd66b; } .dot:nth-child(3) { background: #47d9b3; }
-    .window-title { margin-left: auto; }
-    .code { padding: 22px 19px 18px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 2; color: #dfe2ff; }
-    .code .purple { color: #c5a8ff; } .code .green { color: #78e4c8; } .code .yellow { color: #ffdf8d; } .code .pink { color: #ff9ec8; }
-    .code-line { display: block; white-space: nowrap; }
-    .code-no { display: inline-block; width: 24px; color: #777da9; user-select: none; }
-    .floating-chip { position: absolute; z-index: 2; right: 12px; bottom: 18px; padding: 12px 15px; border-radius: 16px; background: #fff; color: #222344; box-shadow: 0 12px 30px rgba(0,0,0,.2); font-size: 12px; font-weight: 800; transform: rotate(3deg); }
-    .floating-chip strong { color: #20a88e; }
-    .section { padding: 68px 0; }
-    .section-head { max-width: 650px; margin-bottom: 30px; }
-    .kicker { color: var(--primary); font-size: 12px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
-    h2 { margin: 9px 0 10px; font-size: clamp(30px, 4vw, 45px); line-height: 1.1; letter-spacing: -.045em; }
-    .section-desc { color: var(--muted); margin: 0; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
-    .stat, .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-    .stat { padding: 21px 23px; }
-    .stat strong { display: block; font-size: 28px; letter-spacing: -.05em; }
-    .stat span { color: var(--muted); font-size: 13px; }
-    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 24px; align-items: stretch; }
-    .about-panel { padding: 30px; border-radius: var(--radius); background: linear-gradient(145deg, var(--primary), #8b71ff); color: #fff; min-height: 260px; position: relative; overflow: hidden; }
-    .about-panel:after { content: "</>"; position: absolute; right: 15px; bottom: -24px; font-family: ui-monospace, monospace; font-size: 110px; font-weight: 900; color: rgba(255,255,255,.13); }
-    .about-panel h3 { font-size: 25px; line-height: 1.15; max-width: 250px; margin: 0 0 12px; letter-spacing: -.04em; }
-    .about-panel p { color: rgba(255,255,255,.83); max-width: 290px; font-size: 14px; }
-    .about-copy { padding: 28px; }
-    .about-copy p { color: var(--muted); margin-top: 0; }
-    .tag-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
-    .tag { padding: 8px 12px; border-radius: 999px; background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 750; }
-    .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
-    .step { padding: 22px; min-height: 220px; position: relative; overflow: hidden; }
-    .step-number { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; background: color-mix(in srgb, var(--primary) 14%, var(--surface)); color: var(--primary); font-weight: 900; margin-bottom: 20px; }
-    .step h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -.025em; }
-    .step p { margin: 0; color: var(--muted); font-size: 13px; }
-    .step small { display: inline-block; margin-top: 16px; color: var(--primary); font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .07em; }
-    .playground { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center; padding: 30px; }
-    .playground h3 { font-size: 25px; letter-spacing: -.04em; margin: 0 0 9px; }
-    .playground p { color: var(--muted); margin: 0 0 18px; }
-    .demo-box { padding: 24px; border-radius: 20px; background: var(--surface-2); text-align: center; }
-    .demo-box .demo-emoji { font-size: 34px; display: block; margin-bottom: 7px; }
-    .demo-box strong { display: block; margin-bottom: 13px; }
-    #demo-message { color: var(--muted); font-size: 13px; min-height: 22px; }
-    .contact { padding: 35px; border-radius: 30px; background: var(--text); color: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 22px; }
-    .contact h2 { margin: 0 0 8px; font-size: clamp(27px, 4vw, 38px); }
-    .contact p { margin: 0; color: color-mix(in srgb, var(--bg) 72%, transparent); }
-    .contact .btn { background: var(--yellow); color: #28213b; white-space: nowrap; }
-    footer { padding: 28px 0 38px; color: var(--muted); font-size: 12px; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 15px; border-top: 1px solid var(--line); padding-top: 22px; }
-    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-    @media (max-width: 850px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 35px; }
-      .visual-card { min-height: 340px; }
-      .roadmap { grid-template-columns: repeat(2, 1fr); }
-      .about-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 620px) {
-      .wrap { width: min(100% - 28px, 540px); }
-      .nav { min-height: 66px; }
-      .menu-btn { display: grid; }
-      .nav-links {
-        display: none; position: absolute; top: 66px; left: 14px; right: 14px; padding: 16px;
-        border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow);
-        flex-direction: column; align-items: stretch; gap: 0;
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 11px 8px; }
-      .hero { padding: 52px 0 30px; }
-      h1 { font-size: clamp(43px, 13vw, 62px); }
-      .hero-copy { font-size: 15px; }
-      .visual-card { min-height: 300px; padding: 14px; border-radius: 23px; }
-      .code { padding: 15px 12px; font-size: 10px; }
-      .floating-chip { right: 6px; bottom: 8px; }
-      .section { padding: 48px 0; }
-      .stats { grid-template-columns: 1fr; gap: 10px; }
-      .stat { padding: 16px 19px; }
-      .roadmap { grid-template-columns: 1fr; }
-      .step { min-height: auto; }
-      .playground { grid-template-columns: 1fr; padding: 21px; }
-      .contact { padding: 25px; align-items: flex-start; flex-direction: column; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
-    }
-  </style>
+  <meta name="theme-color" content="#11182d">
+  <meta name="description" content="Dokumentasi penyusunan skripsi Taufik Hidayat tentang self-management, motivasi berprestasi, disiplin diri, dan prestasi akademik di FEB Universitas Dr. Soetomo.">
+  <title>Skripsi Taufik Hidayat | Dokumentasi Penelitian</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap nav">
-      <a class="brand" href="#beranda" aria-label="Belajar GitHub, beranda">
-        <span class="brand-mark">&lt;/&gt;</span><span>Belajar<span class="gradient-text">GitHub</span></span>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#beranda" aria-label="Skripsi Taufik Hidayat, beranda">
+        <span class="brand-mark">TH</span>
+        <span class="brand-copy">TAUFIK HIDAYAT<small>DOKUMENTASI SKRIPSI</small></span>
       </a>
-      <nav class="nav-links" id="nav-links" aria-label="Navigasi utama">
-        <a href="#tentang">Tentang</a>
-        <a href="#materi">Materi</a>
-        <a href="#praktik">Praktik</a>
-        <a href="#kontak">Penutup</a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <a href="#ringkasan">Ringkasan</a>
+        <a href="#variabel">Variabel</a>
+        <a href="#bab">Struktur BAB</a>
+        <a href="#metode">Metode</a>
+        <a href="#prinsip">Prinsip</a>
       </nav>
-      <div class="nav-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Ganti tema" title="Ganti tema">☾</button>
-        <button class="menu-btn" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
-      </div>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan tema gelap" title="Ganti tema">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+      </button>
     </div>
   </header>
 
-  <main>
-    <section class="hero" id="beranda">
-      <div class="wrap hero-grid">
+  <main id="konten-utama">
+    <section class="hero section-anchor" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="status-dot"></span> PROYEK PENELITIAN · FEB UNITOMO</div>
+          <p class="hero-overline">DOKUMENTASI AKADEMIK</p>
+          <h1>Menyusun penelitian dengan <span>teliti, terarah, dan terukur.</span></h1>
+          <p class="hero-description">
+            Ruang dokumentasi penyusunan skripsi Taufik Hidayat. Informasi penelitian,
+            landasan teori, metode, instrumen, dan hasil akan dicatat berdasarkan
+            sumber yang dapat diperiksa.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#ringkasan">Lihat ringkasan penelitian <span aria-hidden="true">↘</span></a>
+            <a class="button button-ghost" href="#bab">Jelajahi struktur BAB</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>Peneliti</strong> Taufik Hidayat</span>
+            <span class="meta-divider"></span>
+            <span><strong>Objek</strong> FEB Universitas Dr. Soetomo</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Informasi utama penelitian">
+          <div class="panel-topline"><span>RINGKASAN PENELITIAN</span><span class="panel-index">01 / 05</span></div>
+          <div class="panel-monogram">TH<span>.</span></div>
+          <p class="panel-label">JUDUL PENELITIAN</p>
+          <h2>Pengaruh Self-Management, Motivasi Berprestasi, dan Disiplin Diri terhadap Prestasi Akademik Mahasiswa Program Sarjana Fakultas Ekonomi dan Bisnis Universitas Dr. Soetomo.</h2>
+          <div class="panel-bottom">
+            <span class="panel-line"></span>
+            <span>Judul kerja · perlu mengikuti persetujuan dosen pembimbing</span>
+          </div>
+        </aside>
+      </div>
+      <div class="hero-orb orb-one"></div>
+      <div class="hero-orb orb-two"></div>
+    </section>
+
+    <section class="summary-strip" id="ringkasan">
+      <div class="container summary-grid">
+        <article class="summary-item">
+          <span class="summary-number">03</span>
+          <span class="summary-label">Variabel bebas</span>
+          <span class="summary-note">X1 · X2 · X3</span>
+        </article>
+        <article class="summary-item">
+          <span class="summary-number">01</span>
+          <span class="summary-label">Variabel terikat</span>
+          <span class="summary-note">Y · Prestasi akademik</span>
+        </article>
+        <article class="summary-item">
+          <span class="summary-number">S1</span>
+          <span class="summary-label">Jenjang penelitian</span>
+          <span class="summary-note">Program Sarjana FEB</span>
+        </article>
+        <article class="summary-item">
+          <span class="summary-number">ID</span>
+          <span class="summary-label">Lokasi penelitian</span>
+          <span class="summary-note">Universitas Dr. Soetomo</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-anchor" id="variabel">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">01 · MODEL PENELITIAN</p>
+          <h2>Empat variabel utama.</h2>
+          <p>Nama variabel mengikuti rancangan penelitian yang telah dibahas. Definisi operasional dan indikator final harus ditetapkan berdasarkan teori serta referensi yang benar-benar digunakan.</p>
+        </div>
+
+        <div class="variable-grid">
+          <article class="variable-card variable-x">
+            <span class="variable-code">X1</span>
+            <div class="variable-type">VARIABEL BEBAS</div>
+            <h3>Self-Management</h3>
+            <p>Pengelolaan diri dalam mengatur kegiatan, waktu, prioritas, dan tanggung jawab akademik.</p>
+            <span class="variable-foot">Indikator: ditetapkan pada operasional variabel</span>
+          </article>
+          <article class="variable-card variable-x">
+            <span class="variable-code">X2</span>
+            <div class="variable-type">VARIABEL BEBAS</div>
+            <h3>Motivasi Berprestasi</h3>
+            <p>Dorongan individu untuk mencapai tujuan dan hasil belajar sesuai standar yang ditetapkan.</p>
+            <span class="variable-foot">Indikator: ditetapkan pada operasional variabel</span>
+          </article>
+          <article class="variable-card variable-x">
+            <span class="variable-code">X3</span>
+            <div class="variable-type">VARIABEL BEBAS</div>
+            <h3>Disiplin Diri</h3>
+            <p>Kemampuan menjaga konsistensi perilaku dan menjalankan kewajiban akademik.</p>
+            <span class="variable-foot">Indikator: ditetapkan pada operasional variabel</span>
+          </article>
+          <article class="variable-card variable-y">
+            <span class="variable-code">Y</span>
+            <div class="variable-type">VARIABEL TERIKAT</div>
+            <h3>Prestasi Akademik</h3>
+            <p>Capaian akademik mahasiswa yang direncanakan diukur menggunakan Indeks Prestasi Kumulatif (IPK).</p>
+            <span class="variable-foot">Sumber data IPK: perlu izin dan verifikasi data resmi</span>
+          </article>
+        </div>
+
+        <div class="model-note">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p><strong>Catatan konsistensi:</strong> Jangan mengubah indikator, definisi, atau ukuran variabel hanya berdasarkan perkiraan. Semua harus selaras dengan teori, instrumen, data, dan arahan pembimbing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted section-anchor" id="bab">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">02 · SISTEMATIKA NASKAH</p>
+          <h2>Struktur skripsi BAB I–V.</h2>
+          <p>Setiap bab memiliki fungsi yang berbeda dan harus saling terhubung. Bagian ini merupakan peta kerja, bukan pernyataan bahwa seluruh bab telah selesai.</p>
+        </div>
+
+        <div class="chapter-list">
+          <article class="chapter-card">
+            <div class="chapter-number">BAB I</div>
+            <div class="chapter-content"><h3>Pendahuluan</h3><p>Latar belakang, identifikasi masalah, batasan masalah, rumusan masalah, tujuan, dan manfaat penelitian.</p><span class="chapter-status status-progress">Disusun dan ditinjau bertahap</span></div>
+            <span class="chapter-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="chapter-card">
+            <div class="chapter-number">BAB II</div>
+            <div class="chapter-content"><h3>Tinjauan Pustaka</h3><p>Landasan teori, penelitian terdahulu, hubungan antarvariabel, kerangka pemikiran, dan hipotesis.</p><span class="chapter-status status-planned">Perlu verifikasi referensi</span></div>
+            <span class="chapter-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="chapter-card">
+            <div class="chapter-number">BAB III</div>
+            <div class="chapter-content"><h3>Metode Penelitian</h3><p>Rancangan penelitian, populasi dan sampel, definisi operasional, instrumen, prosedur, serta teknik analisis data.</p><span class="chapter-status status-planned">Menunggu penetapan metode final</span></div>
+            <span class="chapter-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="chapter-card">
+            <div class="chapter-number">BAB IV</div>
+            <div class="chapter-content"><h3>Hasil Penelitian dan Pembahasan</h3><p>Deskripsi data, pengujian instrumen, hasil analisis, pengujian hipotesis, dan pembahasan berdasarkan temuan nyata.</p><span class="chapter-status status-locked">Diisi setelah data dikumpulkan dan dianalisis</span></div>
+            <span class="chapter-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="chapter-card">
+            <div class="chapter-number">BAB V</div>
+            <div class="chapter-content"><h3>Penutup</h3><p>Kesimpulan yang menjawab rumusan masalah serta saran berdasarkan hasil penelitian dan keterbatasan.</p><span class="chapter-status status-locked">Diisi setelah pembahasan selesai</span></div>
+            <span class="chapter-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-anchor" id="metode">
+      <div class="container method-layout">
+        <div class="section-heading method-heading">
+          <p class="section-kicker">03 · RANCANGAN METODOLOGI</p>
+          <h2>Metode harus dapat dipertanggungjawabkan.</h2>
+          <p>Rancangan berikut mencatat informasi awal yang sudah dibahas. Detail yang belum dipastikan sengaja tidak diisi dengan angka atau keputusan rekaan.</p>
+        </div>
+        <div class="method-table">
+          <div class="method-row"><span>Pendekatan</span><strong>Kuantitatif</strong></div>
+          <div class="method-row"><span>Populasi awal</span><strong>Mahasiswa aktif Program Sarjana FEB Unitomo</strong></div>
+          <div class="method-row"><span>Program studi</span><strong>Ekonomi Pembangunan, Manajemen, dan Akuntansi</strong></div>
+          <div class="method-row"><span>Ukuran prestasi akademik</span><strong>IPK, dengan definisi dan periode pengukuran yang ditetapkan</strong></div>
+          <div class="method-row"><span>Teknik sampling</span><strong class="pending-value">Belum ditetapkan</strong></div>
+          <div class="method-row"><span>Jumlah sampel</span><strong class="pending-value">Menunggu perhitungan dan dasar metodologis</strong></div>
+          <div class="method-row"><span>Teknik analisis</span><strong class="pending-value">Belum ditetapkan</strong></div>
+          <div class="method-row"><span>Sumber data IPK</span><strong>Data resmi IT Unitomo, setelah izin dan pemeriksaan</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted section-anchor" id="prinsip">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">04 · KENDALI MUTU AKADEMIK</p>
+          <h2>Prinsip kerja penelitian.</h2>
+          <p>Tujuannya bukan sekadar menyelesaikan dokumen, tetapi menjaga agar setiap bagian memiliki dasar ilmiah dan dapat diperiksa kembali.</p>
+        </div>
+        <div class="principle-grid">
+          <article class="principle-card"><span>01</span><h3>Sumber dapat dilacak</h3><p>Gunakan buku, artikel ilmiah, dan dokumen resmi yang benar-benar tersedia. Periksa penulis, tahun, judul, penerbit, DOI, atau tautan resminya.</p></article>
+          <article class="principle-card"><span>02</span><h3>Data tidak direkayasa</h3><p>Jangan membuat responden, jawaban kuesioner, angka IPK, atau hasil uji statistik seolah-olah berasal dari penelitian nyata.</p></article>
+          <article class="principle-card"><span>03</span><h3>Antarbab konsisten</h3><p>Judul, masalah, tujuan, hipotesis, variabel, indikator, instrumen, dan analisis harus saling sesuai.</p></article>
+          <article class="principle-card"><span>04</span><h3>Ikuti pedoman kampus</h3><p>Format akhir, prosedur izin data, dan keputusan metodologi harus mengikuti pedoman Universitas Dr. Soetomo serta arahan dosen pembimbing.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="container closing-card">
         <div>
-          <div class="eyebrow"><span class="pulse"></span> Perjalanan belajar dimulai di sini</div>
-          <h1>Dari baris kode,<br><span class="gradient-text">jadi karya nyata.</span></h1>
-          <p class="hero-copy">Selamat datang di ruang belajar saya. Di sini saya mengenal GitHub, berlatih HTML, menghias halaman dengan CSS, dan menambahkan interaksi menggunakan JavaScript — satu langkah setiap hari.</p>
-          <div class="button-row">
-            <a class="btn btn-primary" href="#materi">Jelajahi perjalanan <span aria-hidden="true">→</span></a>
-            <a class="btn btn-secondary" href="#tentang">Kenali proyek ini</a>
-          </div>
-          <div class="hero-note">
-            <div class="avatar-stack" aria-hidden="true"><span>H</span><span>5</span><span>JS</span></div>
-            <span>Belajar dari nol · Praktik langsung · Terus berkembang</span>
-          </div>
+          <p class="section-kicker">DOKUMENTASI PENELITIAN</p>
+          <h2>Satu naskah. Satu arah. Berdasarkan bukti.</h2>
+          <p>Website ini menjadi pusat informasi dan catatan proses penyusunan skripsi Taufik Hidayat.</p>
         </div>
-
-        <div class="visual-card" aria-label="Ilustrasi kode program">
-          <div class="window">
-            <div class="window-top"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="window-title">index.html</span></div>
-            <div class="code" aria-hidden="true">
-              <span class="code-line"><span class="code-no">01</span><span class="purple">&lt;!DOCTYPE</span> <span class="green">html</span><span class="purple">&gt;</span></span>
-              <span class="code-line"><span class="code-no">02</span><span class="purple">&lt;html</span> <span class="yellow">lang</span>=<span class="pink">"id"</span><span class="purple">&gt;</span></span>
-              <span class="code-line"><span class="code-no">03</span>  <span class="purple">&lt;head&gt;</span></span>
-              <span class="code-line"><span class="code-no">04</span>    <span class="purple">&lt;title&gt;</span>Belajar &amp; Berkarya<span class="purple">&lt;/title&gt;</span></span>
-              <span class="code-line"><span class="code-no">05</span>  <span class="purple">&lt;/head&gt;</span></span>
-              <span class="code-line"><span class="code-no">06</span>  <span class="purple">&lt;body&gt;</span></span>
-              <span class="code-line"><span class="code-no">07</span>    <span class="purple">&lt;h1&gt;</span>Halo, dunia!<span class="purple">&lt;/h1&gt;</span></span>
-              <span class="code-line"><span class="code-no">08</span>    <span class="green">&lt;!-- Terus belajar --&gt;</span></span>
-              <span class="code-line"><span class="code-no">09</span>  <span class="purple">&lt;/body&gt;</span></span>
-              <span class="code-line"><span class="code-no">10</span><span class="purple">&lt;/html&gt;</span></span>
-            </div>
-          </div>
-          <div class="floating-chip">● <strong>Project 01</strong> · Website aktif dibangun</div>
-        </div>
+        <a class="button button-light" href="#beranda">Kembali ke atas ↑</a>
       </div>
     </section>
+  </main>
 
-    <section class="wrap" aria-label="Ringkasan proyek">
-      <div class="stats">
-        <div class="stat reveal"><strong>01</strong><span>Proyek website pertama</span></div>
-        <div class="stat reveal"><strong>03</strong><span>Teknologi dasar yang dipelajari</span></div>
-        <div class="stat reveal"><strong>100%</strong><span>Dibangun dengan semangat belajar</span></div>
-      </div>
-    </section>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>TAUFIK HIDAYAT</strong><span>Dokumentasi skripsi · FEB Universitas Dr. Soetomo</span></div>
+      <p>© 2026 · Dokumen kerja akademik. Isi penelitian wajib diverifikasi sebelum digunakan dalam naskah resmi.</p>
+    </div>
+  </footer>
 
-    <section class="section" id="tentang">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="kicker">Tentang proyek</div>
-          <h2>Tempat kecil untuk berkembang besar.</h2>
-          <p class="section-desc">Website ini menjadi catatan perjalanan belajar teknologi web. Setiap bagian dibuat untuk mencoba hal baru, memahami cara kerja kode, dan menyimpan hasil latihan di GitHub.</p>
-        </div>
-        <div class="about-grid">
-          <div class="about-panel reveal">
-            <h3>Mulai sederhana. Terus bertumbuh.</h3>
-            <p>Tak harus langsung sempurna. Yang penting berani mencoba, memperbaiki, dan belajar dari setiap proses.</p>
-          </div>
-          <div class="card about-copy reveal">
-            <h3 style="margin:0 0 10px; font-size:21px;">Apa yang ada di dalam proyek ini?</h3>
-            <p>Halaman ini menggunakan HTML untuk struktur, CSS untuk tampilan, dan JavaScript untuk interaksi sederhana. Semuanya disimpan dalam satu file agar mudah dipelajari dan diperbarui melalui GitHub dari HP maupun laptop.</p>
-            <div class="tag-list">
-              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub</span><span class="tag">Responsive design</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const siteNav = document.getElementById("site-nav");
+    const themeToggle = document.getElementById("theme-toggle");
 
-    <section class="section" id="materi">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="kicker">Peta belajar</div>
-          <h2>Langkah demi langkah.</h2>
-          <p class="section-desc">Empat tahap dasar yang menjadi fondasi untuk membuat dan mengelola website sendiri.</p>
-        </div>
-        <div class="roadmap">
-          <article class="card step reveal"><div class="step-number">01</div><h3>Kenali GitHub</h3><p>Membuat akun, mengenal repository, memahami file, dan menyimpan perubahan melalui commit.</p><small>Dasar pengelolaan proyek</small></article>
-          <article class="card step reveal"><div class="step-number">02</div><h3>Bangun dengan HTML</h3><p>Menyusun kerangka halaman, judul, paragraf, tautan, gambar, dan bagian-bagian website.</p><small>Struktur halaman</small></article>
-          <article class="card step reveal"><div class="step-number">03</div><h3>Hias dengan CSS</h3><p>Mengatur warna, tipografi, jarak, kartu, tata letak, dan tampilan yang nyaman di HP.</p><small>Desain visual</small></article>
-          <article class="card step reveal"><div class="step-number">04</div><h3>Tambah JavaScript</h3><p>Membuat tombol interaktif, menu mobile, penggantian tema, dan pengalaman yang lebih hidup.</p><small>Interaksi website</small></article>
-        </div>
-      </div>
-   
+    menuToggle.addEventListener("click", () => {
+      const isOpen = siteNav.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Tutup navigasi" : "Buka navigasi");
+    });
+
+    siteNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        siteNav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Buka navigasi");
+      });
+    });
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark-theme");
+      themeToggle.setAttribute("aria-label", isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap");
+      themeToggle.querySelector(".theme-icon").textContent = isDark ? "☀" : "◐";
+    });
+  </script>
+</body>
+</html>
